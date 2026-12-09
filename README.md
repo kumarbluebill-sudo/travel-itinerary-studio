@@ -1,6 +1,6 @@
 # MK Itinerary Maker
 
-A free tool by MK Solutions for travel agents. An agent registers, sets up their profile once (logo, company details, bank details, default policies) and gets an MK Agent ID. Then they enter a trip and download an A4 PDF itinerary (6 pages for a short trip, with pages added on their own for longer trips): cover, trip overview, day-wise plan with photos, quotation with GST, inclusions and exclusions, and policies and terms. There are 8 themes. Current version: 1.1 (hotel star category, TCS in the quotation, logo moved to the top of the Sunset Coral and Lavender Sky covers).
+A free tool by MK Solutions for travel agents. An agent registers, sets up their profile once (logo, company details, bank details, default policies) and gets an MK Agent ID. Then they enter a trip and download an A4 PDF itinerary (6 pages for a short trip, with pages added on their own for longer trips): cover, trip overview, day-wise plan with photos, quotation with GST, inclusions and exclusions, and policies and terms. There are 8 themes. Current version: 1.2. The release notes agents see live in `RELEASES` in `src/index.html`: add a new entry and bump `APP_VERSION` (and the `v1.x` badge) with each update, and the What's new panel opens once for every agent.
 
 ## Files
 
@@ -9,6 +9,7 @@ A free tool by MK Solutions for travel agents. An agent registers, sets up their
 - `admin.html`: the admin page (generated from `src/admin.html`). It shows how many agencies signed up, how many PDFs they downloaded, and the full agency list with a CSV download. Only accounts listed in the `admins` table can see any data.
 - `build.sh`: run `sh build.sh` after editing the source. It writes `index.html` and `admin.html` with the database keys added.
 - `supabase/schema.sql`: database tables, row-level security and the Agent ID trigger (Supabase project "NK Itinerary Tool").
+- `supabase/feedback.sql`: the `feedback` table that the Feedback button writes to, and the admin page's feedback list. Run it once in the Supabase SQL Editor after `admin.sql`.
 - `supabase/admin.sql`: PDF download tracking and the admin page's data. Run it once in the Supabase SQL Editor, then run its last line with your own login email to make yourself the admin. To add or remove an admin later, add or delete a row in the `admins` table from the Supabase dashboard.
 
 ## Database setup notes

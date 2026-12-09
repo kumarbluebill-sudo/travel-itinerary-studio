@@ -81,6 +81,7 @@ a{color:var(--accent)}
         <div class="scroll"><table id="agents"></table></div></div>
       <div class="card recent"><h2>Recent PDF downloads</h2><div class="scroll"><table id="recent"></table></div></div>
     </div>
+    <div class="card"><h2>Feedback from agents</h2><div class="scroll"><table id="feedback"></table></div></div>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -101,12 +102,17 @@ async function load(){
   const {data:s}=await sb.auth.getSession();const u=s.session?.user;if(!u)return showLogin();
   const r=await sb.rpc("admin_overview");
   if(r.error)return showLogin(r.error.code==="42501"?"This account is not the admin, so this page stays closed.":"Could not load: "+r.error.message);
-  data=r.data;$("login").hidden=true;$("dash").hidden=false;
+  const fb=await sb.rpc("admin_feedback");
+  data=r.data;data.feedback=fb.error?null:fb.data;$("login").hidden=true;$("dash").hidden=false;
   $("who").hidden=false;$("who").innerHTML=`<span>${esc(u.email)}</span><button type="button" id="refresh">Refresh</button><button type="button" id="out">Sign out</button>`;
   $("refresh").onclick=load;$("out").onclick=async()=>{await sb.auth.signOut();showLogin();};
   render();}
 
-function render(){
+function renderFeedback(){const F=data.feedback;
+  $("feedback").innerHTML=F===null?`<tbody><tr><td class="empty">Feedback is not set up yet. Run supabase/feedback.sql once in the Supabase SQL Editor.</td></tr></tbody>`
+   :F.length?`<thead><tr><th>When</th><th>Agent ID</th><th>Company</th><th>Phone</th><th>Type</th><th>Feedback</th><th>Version</th></tr></thead><tbody>${F.map(f=>`<tr><td>${dtm(f.at)}</td><td>${esc(f.agent_code)}</td><td class="wrapc">${esc(f.company)}</td><td><a href="tel:${esc(f.phone)}">${esc(f.phone)}</a></td><td><span class="tag">${esc(f.kind)}</span></td><td style="white-space:pre-wrap;min-width:260px">${esc(f.message)}</td><td>${esc(f.app_version)}</td></tr>`).join("")}</tbody>`
+   :`<tbody><tr><td class="empty">No feedback yet.</td></tr></tbody>`;}
+function render(){renderFeedback();
   const A=data.agents||[],now=Date.now(),wk=now-7*864e5;
   const newWk=A.filter(a=>new Date(a.signed_up)>wk).length,conf=A.filter(a=>a.confirmed).length;
   const dl=A.filter(a=>a.downloads>0).length,made=A.filter(a=>a.trips>0).length;
