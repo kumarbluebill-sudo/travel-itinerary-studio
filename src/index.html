@@ -507,11 +507,11 @@ ol.terms{margin:0;padding-left:5mm;font-size:9pt;display:flex;flex-direction:col
       </div>
   </section>
   <div class="authside"><span class="free">100% free for travel agents</span><div class="authbox" id="authbox"></div></div>
-  <footer class="authfoot"><span>© MK Solutions · Version 1.2</span><a id="adminLink" href="https://mkitinerarymaker.vercel.app/admin.html" hidden>· Admin</a></footer>
+  <footer class="authfoot"><span>© MK Solutions · Version 1.3</span><a id="adminLink" href="https://mkitinerarymaker.vercel.app/admin.html" hidden>· Admin</a></footer>
 </div>
 <div class="app" id="app" hidden>
   <header class="topbar">
-    <div class="brand"><span class="mklogo" role="img" aria-label="MK Solutions logo"></span><span class="brandtxt">MK Itinerary Maker <span class="ver" title="Version 1.2">v1.2</span> <small>Free tool by MK Solutions</small></span></div>
+    <div class="brand"><span class="mklogo" role="img" aria-label="MK Solutions logo"></span><span class="brandtxt">MK Itinerary Maker <span class="ver" title="Version 1.3">v1.3</span> <small>Free tool by MK Solutions</small></span></div>
     <div class="actions">
       <div class="who" id="who"></div>
       <button id="btnNews" type="button" class="ghost iconbtn" aria-label="What's new" title="What's new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot" id="newsDot" hidden></i></button>
@@ -579,10 +579,10 @@ function sampleTrip(p){return{
   route:"Cochin, Munnar, Thekkady, Alleppey, Cochin",
   overview:"A relaxed six-day journey through Kerala's tea hills, spice forests and quiet backwaters. You will stay in hand-picked hotels, travel in a private car with an experienced driver, and end with a night on a traditional houseboat.",
   highlights:"Tea gardens and Eravikulam National Park\nPeriyar boat ride and spice plantation walk\nOvernight private houseboat at Alleppey\nKathakali and Kalaripayattu shows\nFort Kochi walk and Chinese fishing nets\nPrivate AC car for the whole trip",
-  hotels:[{city:"Munnar",name:"Tea Valley Resort",stars:"★★★★",nights:2,room:"Deluxe Room",meal:"Breakfast"},
-    {city:"Thekkady",name:"Spice Grove Hotel",stars:"★★★",nights:1,room:"Premium Room",meal:"Breakfast"},
-    {city:"Alleppey",name:"Private Houseboat",nights:1,room:"1 Bedroom AC",meal:"All meals"},
-    {city:"Cochin",name:"Harbour View Inn",stars:"★★★",nights:1,room:"Superior Room",meal:"Breakfast"}],
+  hotels:[{city:"Munnar",name:"Tea Valley Resort",stars:"★★★★",nights:2,rooms:1,room:"Deluxe Room",meal:"Breakfast"},
+    {city:"Thekkady",name:"Spice Grove Hotel",stars:"★★★",nights:1,rooms:1,room:"Premium Room",meal:"Breakfast"},
+    {city:"Alleppey",name:"Private Houseboat",nights:1,rooms:1,room:"1 Bedroom AC",meal:"All meals"},
+    {city:"Cochin",name:"Harbour View Inn",stars:"★★★",nights:1,rooms:1,room:"Superior Room",meal:"Breakfast"}],
   days:[
    {title:"Arrive Cochin, drive to Munnar",desc:"Our driver meets you at Cochin airport. Drive up to Munnar (about 4 hours), stopping at Cheeyappara and Valara waterfalls. Check in and relax for the evening.",img:"",b:false,l:false,d:false,stay:"Munnar"},
    {title:"Munnar sightseeing",desc:"Visit Eravikulam National Park to see the Nilgiri Tahr, the Tea Museum, Mattupetty Dam and Echo Point. Evening free for shopping in Munnar town.",img:"",b:true,l:false,d:false,stay:"Munnar"},
@@ -595,7 +595,7 @@ function sampleTrip(p){return{
   cancellation:p.cancellation,terms:p.terms,theme:p.theme,note:"Hotels are subject to availability. Similar category hotels will be provided if the above are not available."};}
 
 function blankTrip(p){const t=sampleTrip(p);Object.assign(t,{id:uid(),title:"New Trip",destination:"",client:"",route:"",overview:"",highlights:"",cover:"",
-  hotels:[{city:"",name:"",stars:"★★★",nights:1,room:"",meal:"Breakfast"}],days:[{title:"Arrival",desc:"",img:"",b:false,l:false,d:false,stay:""}],
+  hotels:[{city:"",name:"",stars:"★★★",nights:1,rooms:1,room:"",meal:"Breakfast"}],days:[{title:"Arrival",desc:"",img:"",b:false,l:false,d:false,stay:""}],
   price:{items:[{label:"Package cost per adult",qty:2,rate:0}],discount:0,gstPct:p.gstPct},note:""});return t;}
 
 function uid(){try{return crypto.randomUUID()}catch(e){return "t"+Date.now()+Math.random().toString(36).slice(2,8)}}
@@ -674,8 +674,9 @@ function showGuide(){if(document.getElementById("guide"))return;const g=document
   <div class="row"><button type="button" class="ghost" data-act="guideDone">Skip</button><button type="button" class="primary" data-act="guideDone" data-go="profile">Start with My profile</button></div></div>`;
   document.body.appendChild(g);g.querySelector(".primary").focus();}
 /* ---------- what's new and feedback ---------- */
-const APP_VERSION="1.2";
+const APP_VERSION="1.3";
 const RELEASES=[
+ {v:"1.3",date:"29 Dec 2026",items:["Number of rooms: enter how many rooms you need for each hotel. It shows in the hotel table and in the quotation."]},
  {v:"1.2",date:"9 Dec 2026",items:["Hotel star category now shows as stars: ★ to ★★★★★, and ★★★★★+ for 5 Star Deluxe.","Cover photos keep their shape in every theme. Any size of photo now fits the cover without stretching.","This What's new panel, so you always know what changed.","A Feedback button at the top. Tell us what to add or fix."]},
  {v:"1.1",date:"9 Dec 2026",items:["Star category for each hotel, shown in the PDF hotel table.","TCS % in the Quotation, next to GST %.","Logo moved to the top of the Sunset Coral and Lavender Sky covers."]}];
 function newsSeen(){return LS.get("nk.newsSeen","")===APP_VERSION;}
@@ -771,7 +772,8 @@ function renderPane(){const P=document.getElementById("pane");let h="";
   <p class="sec-title">Hotels</p>
   ${trip.hotels.map((x,i)=>`<div class="card"><div class="cardhead"><b>Hotel ${i+1}</b><button type="button" class="ghost x danger" data-act="delHotel" data-i="${i}" aria-label="Remove hotel">✕</button></div>
    <div class="grid3">${F("City","trip.hotels."+i+".city")}${F("Hotel name","trip.hotels."+i+".name")}${F("Star category","trip.hotels."+i+".stars",{type:"select",options:["",...STARS]})}</div>
-   <div class="grid3">${F("Nights","trip.hotels."+i+".nights",{type:"number"})}${F("Room type","trip.hotels."+i+".room")}${F("Meal plan","trip.hotels."+i+".meal",{type:"select",options:["Room only","Breakfast","Breakfast & Dinner","All meals"]})}</div></div>`).join("")}
+   <div class="grid2">${F("Nights","trip.hotels."+i+".nights",{type:"number"})}${F("Number of rooms","trip.hotels."+i+".rooms",{type:"number"})}</div>
+   <div class="grid2">${F("Room type","trip.hotels."+i+".room")}${F("Meal plan","trip.hotels."+i+".meal",{type:"select",options:["Room only","Breakfast","Breakfast & Dinner","All meals"]})}</div></div>`).join("")}
   <button type="button" data-act="addHotel">+ Add hotel</button>`;}
  if(tab==="days"){h=`<p class="hint">Each day gets its own block with a photo. Up to three days fit on one page, and new pages are added on their own for longer trips.</p><div class="row"><label for="dayCount" style="flex:1">Number of days<input id="dayCount" type="number" min="1" max="60" inputmode="numeric" value="${trip.days.length}"></label><button type="button" data-act="setDays" style="align-self:flex-end">Set days</button></div>`+trip.days.map((d,i)=>`<div class="card">
    <div class="cardhead"><b>Day ${i+1}${trip.start?" · "+fmtDate(trip.start,i):""}</b><div class="row">
@@ -834,15 +836,18 @@ function renderSheets(){
   const H3=(t,cont)=>`<h3 style="margin-bottom:3mm">${esc(t)}${cont?" (continued)":""}</h3>`;
   const tbl=(title,thead)=>({rows:[],render:(r,s,cont)=>`<div>${title?H3(title,cont):""}<table class="t">${thead}<tbody>${r.join("")}</tbody></table></div>`});
   const hn=trip.hotels.filter(h=>h.city||h.name);
+  // room count: trips saved before v1.3 have none, so the column and the quote line only show once a number is entered
+  const rn=hn.map(h=>+h.rooms||0).filter(x=>x>0),rmin=Math.min(...rn),rmax=Math.max(...rn);
+  const roomsTxt=rn.length?`${rmin===rmax?rmax:rmin+" to "+rmax} Room${rmax===1?"":"s"}`:"";
   const ov=[];
   if(trip.overview)ov.push({html:`<p class="lead">${esc(trip.overview)}</p>`});
   if(lines(trip.highlights).length)ov.push({rows:lines(trip.highlights).map(x=>`<li>${esc(x)}</li>`),render:(r,s,cont)=>`<div>${H3("Trip highlights",cont)}<ul class="hl">${r.join("")}</ul></div>`});
-  if(hn.length)ov.push({...tbl("Your hotels",`<thead><tr><th>City</th><th>Hotel</th><th>Category</th><th>Room</th><th>Meals</th><th class="num">Nights</th></tr></thead>`),rows:hn.map(h=>`<tr><td>${esc(h.city)}</td><td><b>${esc(h.name)}</b></td><td class="stars">${esc(starSym(h.stars)||"–")}</td><td>${esc(h.room)}</td><td>${esc(h.meal)}</td><td class="num">${esc(h.nights)}</td></tr>`)});
+  if(hn.length)ov.push({...tbl("Your hotels",`<thead><tr><th>City</th><th>Hotel</th><th>Category</th><th>Room type</th>${rn.length?`<th class="num">Rooms</th>`:""}<th>Meals</th><th class="num">Nights</th></tr></thead>`),rows:hn.map(h=>`<tr><td>${esc(h.city)}</td><td><b>${esc(h.name)}</b></td><td class="stars">${esc(starSym(h.stars)||"–")}</td><td>${esc(h.room)}</td>${rn.length?`<td class="num">${+h.rooms>0?esc(h.rooms):"–"}</td>`:""}<td>${esc(h.meal)}</td><td class="num">${esc(h.nights)}</td></tr>`)});
   ov.push({...tbl("Day by day summary",`<thead><tr><th>Day</th><th>Date</th><th>Plan</th><th>Stay</th></tr></thead>`),rows:trip.days.map((d,i)=>`<tr><td>${i+1}</td><td style="white-space:nowrap">${trip.start?esc(fmtDate(trip.start,i)):"–"}</td><td>${esc(d.title)}</td><td>${esc(d.stay||"–")}</td></tr>`)});
   const dayBlocks=trip.days.map((d,i)=>{const meals=[d.b&&"Breakfast",d.l&&"Lunch",d.d&&"Dinner"].filter(Boolean);return {html:`<article class="day">${photo(d.img,d.title,"dimg")}
    <div><div class="dno">Day ${i+1}${trip.start?" · "+esc(fmtDate(trip.start,i)):""}</div><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p>
    <div class="dmeta"><span><b>Meals:</b> ${meals.length?meals.map(m=>`<span class="pill">${m}</span>`).join(""):"None included"}</span>${d.stay?`<span><b>Overnight:</b> ${esc(d.stay)}</span>`:""}</div></div></article>`}});
-  const qt=[{html:`<div class="contact"><div><span>Guest</span>${esc(trip.client||"–")}</div><div><span>Travel dates</span>${esc(dates)}</div><div><span>Travellers</span>${esc(pax)}</div><div><span>Validity</span>${esc(trip.validity||"–")}</div></div>`},
+  const qt=[{html:`<div class="contact"><div><span>Guest</span>${esc(trip.client||"–")}</div><div><span>Travel dates</span>${esc(dates)}</div><div><span>Travellers</span>${esc(pax)}${roomsTxt?`<br>${esc(roomsTxt)}`:""}</div><div><span>Validity</span>${esc(trip.validity||"–")}</div></div>`},
    {...tbl("",`<thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>`),rows:trip.price.items.map(x=>`<tr><td>${esc(x.label)}</td><td class="num">${esc(x.qty)}</td><td class="num">${money(x.rate)}</td><td class="num">${money((+x.qty||0)*(+x.rate||0))}</td></tr>`)},
    {html:`<div class="qtotal"><div class="qbox"><div><span>Sub total</span><span>${money(T.it)}</span></div>${T.disc?`<div><span>Discount</span><span>− ${money(T.disc)}</span></div>`:""}<div><span>GST @ ${esc(trip.price.gstPct||0)}%</span><span>${money(T.gst)}</span></div>${+trip.price.tcsPct?`<div><span>TCS @ ${esc(trip.price.tcsPct)}%</span><span>${money(T.tcs)}</span></div>`:""}<div class="grand"><span>Total payable</span><span>${money(T.total)}</span></div>${T.pax?`<div><span>Approx. per person</span><span>${money(T.total/T.pax)}</span></div>`:""}</div></div>`},
    {html:`<div class="cols2"><div>${H3("Inclusions")}<ul class="ck in">${lines(profile.inclusions).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
@@ -901,7 +906,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(b.dataset.themePick){trip.theme=b.dataset.themePick;renderPane();refresh();return;}
   const a=b.dataset.act;if(!a)return;
   const acts={
-   addHotel:()=>trip.hotels.push({city:"",name:"",stars:"★★★",nights:1,room:"",meal:"Breakfast"}),delHotel:()=>trip.hotels.splice(i,1),
+   addHotel:()=>trip.hotels.push({city:"",name:"",stars:"★★★",nights:1,rooms:trip.hotels.at(-1)?.rooms||1,room:"",meal:"Breakfast"}),delHotel:()=>trip.hotels.splice(i,1),
    addDay:()=>trip.days.push({title:"",desc:"",img:"",b:true,l:false,d:false,stay:""}),delDay:()=>trip.days.length>1&&trip.days.splice(i,1),
    setDays:()=>{const want=Math.min(60,Math.max(1,Math.round(+document.getElementById("dayCount").value||1)));
      while(trip.days.length<want)trip.days.push({title:"",desc:"",img:"",b:true,l:false,d:false,stay:""});
