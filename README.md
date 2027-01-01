@@ -10,6 +10,8 @@ A free tool by MK Solutions for travel agents. An agent registers, sets up their
 - `build.sh`: run `sh build.sh` after editing the source. It writes `index.html` and `admin.html` with the database keys added.
 - `supabase/schema.sql`: database tables, row-level security and the Agent ID trigger (Supabase project "NK Itinerary Tool").
 - `supabase/feedback.sql`: the `feedback` table that the Feedback button writes to, and the admin page's feedback list. Run it once in the Supabase SQL Editor after `admin.sql`.
+- `src/guard.js`: domain lock, put first in both pages by `build.sh`. A copy on another website sends visitors to the real tool and alerts the team.
+- `supabase/harden.sql`: database domain lock. Run it once in the Supabase SQL Editor, after the other files.
 - `supabase/admin.sql`: PDF download tracking and the admin page's data. Run it once in the Supabase SQL Editor, then run its last line with your own login email to make yourself the admin. To add or remove an admin later, add or delete a row in the `admins` table from the Supabase dashboard.
 
 ## Database setup notes

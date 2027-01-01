@@ -84,7 +84,7 @@ a{color:var(--accent)}
     <div class="card"><h2>Feedback from agents</h2><div class="scroll"><table id="feedback"></table></div></div>
   </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
 const MK_CONFIG={supabaseUrl:"",supabaseAnonKey:"",siteUrl:""};
 (function(){
@@ -140,7 +140,8 @@ function renderAgents(){const A=rows();
 $("agents").addEventListener("click",e=>{const th=e.target.closest("th[data-k]");if(!th)return;const k=th.dataset.k;sortDir=sortKey===k?-sortDir:(["company","name","agent_code","email"].includes(k)?1:-1);sortKey=k;renderAgents();});
 $("q").addEventListener("input",()=>renderAgents());
 $("csv").onclick=()=>{const f=["agent_code","company","name","phone","email","signed_up","confirmed","last_login","trips","downloads","last_download"];
-  const c=v=>`"${String(v??"").replace(/"/g,'""')}"`;const csv=[f.join(","),...rows().map(a=>f.map(k=>c(a[k])).join(","))].join("\n");
+  // A leading quote stops Excel from running text an agent typed (like =HYPERLINK...) as a formula.
+  const c=v=>{const s=String(v??"");return `"${/^[=+\-@\t\r]/.test(s)&&!/^\+?[\d\s()-]+$/.test(s)?"'":""}${s.replace(/"/g,'""')}"`;};const csv=[f.join(","),...rows().map(a=>f.map(k=>c(a[k])).join(","))].join("\n");
   const u=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));const l=document.createElement("a");l.href=u;l.download="mk-agencies-"+istDay(Date.now())+".csv";l.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 $("login").addEventListener("submit",async e=>{e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;
   const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("pw").value});b.disabled=false;
