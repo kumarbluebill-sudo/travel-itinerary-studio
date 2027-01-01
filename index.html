@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+// Domain lock: this tool only runs on MK Solutions addresses. On any other website (a copy) the visitor is sent to the
+// real tool, and the team gets an alert naming the copying domain (mk.solutions: /api/security/clone-report).
+(function () {
+  try {
+    var h = location.hostname.toLowerCase();
+    if (!/^https?:$/.test(location.protocol)) return;
+    if (/^((?:[a-z0-9-]+\.)*mksolutionsind\.com|localhost|127\.0\.0\.1|mkitinerarymaker(?:-[a-z0-9-]+-mtb11)?\.vercel\.app|(?:[a-z0-9]+-)*mksolutionsind-com\.translate\.goog|web\.archive\.org)$/.test(h)) return;
+    document.documentElement.style.visibility = 'hidden';
+    location.replace('https://www.mksolutionsind.com/api/security/clone-report?h=' + encodeURIComponent(location.host) + '&to=' + encodeURIComponent('/free-itinerary-maker/app'));
+  } catch (e) {}
+})();
+</script>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Free Itinerary Maker for Travel Agents – Branded PDF Itineraries | MK Solutions</title>
 <meta name="description" content="Free itinerary maker for travel agents in India. Add your logo once, enter the trip and download a branded multi-page PDF itinerary with day-wise plan, photos, quotation with GST and policies.">
@@ -570,7 +583,7 @@ ol.terms{margin:0;padding-left:5mm;font-size:9pt;display:flex;flex-direction:col
 </nav>
 <div class="toast" id="toast" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
 /* MK Solutions setup: paste your Supabase project URL and anon key here. Left empty, the tool runs in preview mode with accounts kept in this browser only. */
 const MK_CONFIG={supabaseUrl:"https://abxsiiasnlbotilzfxbb.supabase.co",supabaseAnonKey:"sb_publishable_0oKI0IwXMv2sYpk8906IHw_2lrLmkR5",siteUrl:"https://www.mksolutionsind.com/free-itinerary-maker/app"};
